@@ -3,7 +3,6 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { Link, useLocation } from "wouter";
 import { assets, navItems, whatsappMessage, officeHours } from "@/data/site";
-import { subscribeNewsletter } from "@/lib/api-client";
 import { BookingAssistant } from "@/components/BookingAssistant";
 import { usePageMotion } from "@/hooks/usePageMotion";
 
@@ -62,35 +61,10 @@ export function Header() {
   );
 }
 
-function NewsletterSignup() {
-  const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
-  const [email, setEmail] = useState("");
-  const [companyWebsite, setCompanyWebsite] = useState(""); // honeypot
-  const [errorMessage, setErrorMessage] = useState<string | null>(null);
-  const [showToast, setShowToast] = useState(false);
-  const subscriberName = email.trim().split("@")[0].replace(/[._-]+/g, " ");
-
-  const submit = async (event: FormEvent) => {
-    event.preventDefault();
-    setStatus("submitting");
-    setErrorMessage(null);
-    const result = await subscribeNewsletter({ email, companyWebsite });
-    if (result.ok) {
-      setStatus("success");
-      setShowToast(true);
-    } else {
-      setStatus("error");
-      setErrorMessage(result.error.message);
-    }
-  };
-
-  return <div className="newsletter-strip"><div><p className="eyebrow text-limestone/45">Stay in the loop</p><h2>News and insight straight to your inbox.</h2><p>We don’t spam.</p></div>{status === "success" ? <div className="newsletter-success"><span className="newsletter-success-check">✓</span><div><strong>You’re on the list.</strong><span>We’ll be in touch when there is something worth sharing.</span></div></div> : <form className="newsletter-form" onSubmit={submit} noValidate><label><span className="sr-only">Email address</span><input type="email" required value={email} onChange={(event) => setEmail(event.target.value)} placeholder="Your email address" /></label><label className="sr-only" style={{ position: "absolute", left: "-9999px" }}>Company website<input tabIndex={-1} autoComplete="off" value={companyWebsite} onChange={(event) => setCompanyWebsite(event.target.value)} /></label><button className="button button--cream" type="submit" disabled={status === "submitting"}>{status === "submitting" ? "Subscribing…" : "Subscribe"} <ArrowUpRight size={15} /></button>{status === "error" && errorMessage && <p className="form-error mt-2" role="alert">{errorMessage}</p>}</form>}{showToast && <div className="newsletter-toast" role="status" aria-live="polite"><div className="newsletter-toast-icon">✓</div><div><span className="eyebrow">AJIYA / NOTES</span><strong>Thank you{subscriberName ? `, ${subscriberName}` : ""}.</strong><p>You’re now connected to the ideas, places, and opportunities shaping what’s next.</p></div><button type="button" onClick={() => setShowToast(false)} aria-label="Close thank-you message">×</button></div>}</div>;
-}
-
 export function Footer() {
   return (
     <footer className="border-t border-charcoal/10 bg-charcoal text-limestone">
-      <div className="container py-16 md:py-20"><NewsletterSignup />
+      <div className="container py-16 md:py-20">
         <div className="grid gap-12 lg:grid-cols-[1.1fr_0.55fr_0.7fr_1.65fr]">
           <div>
             <Brand />

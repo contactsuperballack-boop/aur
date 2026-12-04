@@ -1,5 +1,10 @@
 # Deploying the static front end on Vercel
 
+> **Current mode: front end only, no backend.** The contact and visit forms prepare a WhatsApp or email message,
+> the newsletter signup is removed, and no environment variables are required. The install uses
+> `--no-frozen-lockfile` until `pnpm-lock.yaml` is regenerated. Where the notes below mention the API,
+> `VITE_API_URL` or the newsletter, they apply only once a backend is added back.
+
 The site is a prerendered static build (`dist/public`). The API (enquiries, newsletter) and Strapi are **not**
 deployed by this project on Vercel; the site only calls the API from the contact form and newsletter.
 

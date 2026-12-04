@@ -1,8 +1,7 @@
 import { ArrowUpRight, Check } from "lucide-react";
 import { FormEvent, useState } from "react";
-import { Link } from "wouter";
-import { enquiryInterestOptions } from "@shared/enquiry";
-import { submitEnquiry } from "@/lib/api-client";
+import { enquiryInterestOptions, enquirySchema } from "@shared/enquiry";
+import { mailtoLink, whatsappLink } from "@/lib/booking";
 
 export function ContactForm({
   interestLabel,
@@ -19,8 +18,8 @@ export function ContactForm({
   mode?: "enquiry" | "visit";
 }) {
   const isVisit = mode === "visit";
-  const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
-  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  // No backend: a valid form becomes a message the visitor sends on WhatsApp or by email.
+  const [draft, setDraft] = useState<{ subject: string; body: string } | null>(null);
   const [fieldErrors, setFieldErrors] = useState<Partial<Record<string, string[]>>>({});
   const [form, setForm] = useState({
     name: "",
@@ -34,14 +33,13 @@ export function ContactForm({
   });
   const update = (key: keyof typeof form, value: string) => setForm((current) => ({ ...current, [key]: value }));
 
-  const submit = async (event: FormEvent) => {
+  const submit = (event: FormEvent) => {
     event.preventDefault();
-    setStatus("submitting");
-    setErrorMessage(null);
     setFieldErrors({});
 
     const { preferredVisitDate, preferredVisitTime, ...rest } = form;
-    const result = await submitEnquiry({
+    const about = interestLabel ?? serviceSlug;
+    const parsed = enquirySchema.safeParse({
       ...rest,
       ...(isVisit
         ? {
@@ -49,35 +47,46 @@ export function ContactForm({
             preferredVisitDate,
             preferredVisitTime: preferredVisitTime as "Morning" | "Afternoon",
             interest: interestLabel ?? "Site visit",
-            // The message is optional in visit mode, but the shared schema requires one —
-            // so a short default is filled in rather than making the visitor write a note.
+            // The message is optional in visit mode, but the shared schema requires one.
             message: form.message.trim().length >= 10 ? form.message : `Site visit request for ${interestLabel ?? "AJIYA Urban Rise"}.`,
           }
         : {}),
-      sourcePage: window.location.pathname,
       relatedProjectSlug: projectSlug,
       relatedPropertySlug: propertySlug,
     });
 
-    if (result.ok) {
-      setStatus("success");
-    } else {
-      setStatus("error");
-      setErrorMessage(result.error.message);
-      setFieldErrors(result.error.fieldErrors ?? {});
+    if (!parsed.success) {
+      setFieldErrors(parsed.error.flatten().fieldErrors);
+      return;
     }
+
+    const data = parsed.data;
+    const lines = [
+      isVisit ? "Hello AJIYA Urban Rise, I’d like to request a site visit." : "Hello AJIYA Urban Rise, I’d like to make an enquiry.",
+      "",
+      `Name: ${data.name}`,
+      `Phone: ${data.phone}`,
+      `Email: ${data.email}`,
+      `Interested in: ${data.interest}`,
+    ];
+    if (about && about !== data.interest) lines.push(`Regarding: ${about}`);
+    if (isVisit) lines.push(`Preferred visit: ${data.preferredVisitDate}, ${data.preferredVisitTime}`);
+    lines.push("", "Message:", data.message);
+    setDraft({ subject: `${isVisit ? "Site visit request" : "Enquiry"}: ${data.interest}`, body: lines.join("\n") });
   };
 
-  if (status === "success") {
+  if (draft) {
     return (
       <div className="form-success">
         <div className="success-icon"><Check size={20} /></div>
-        <p className="eyebrow text-canopy">{isVisit ? "Visit request received" : "Enquiry received"}</p>
-        <h2>Thank you, {form.name || "for reaching out"}.</h2>
-        {isVisit
-          ? <p>We have your request for <strong>{form.preferredVisitDate}</strong> ({form.preferredVisitTime.toLowerCase()}). This is a request, not a confirmed booking — our team will contact you to confirm the time.</p>
-          : <p>We have your note and will follow up using the contact details you shared. Your enquiry context is: <strong>{form.interest}</strong>.</p>}
-        <Link href="/" className="button button--dark">Return home <ArrowUpRight size={16} /></Link>
+        <p className="eyebrow text-canopy">One more step</p>
+        <h2>Your message is ready, {form.name}.</h2>
+        <p>It has not been sent yet. Choose WhatsApp or email, then press send there.{isVisit ? " A visit is only booked once our team confirms it." : ""}</p>
+        <div className="flex flex-wrap gap-3">
+          <a className="button button--dark" href={whatsappLink(draft.body)} target="_blank" rel="noreferrer">Send on WhatsApp <ArrowUpRight size={16} /></a>
+          <a className="button button--dark" href={mailtoLink(draft.subject, draft.body)}>Send by email <ArrowUpRight size={16} /></a>
+        </div>
+        <button type="button" className="mt-5 text-sm underline" onClick={() => setDraft(null)}>Edit my details</button>
       </div>
     );
   }
@@ -107,11 +116,10 @@ export function ContactForm({
       <label className="sr-only" style={{ position: "absolute", left: "-9999px" }}>
         Company website<input tabIndex={-1} autoComplete="off" value={form.companyWebsite} onChange={(event) => update("companyWebsite", event.target.value)} />
       </label>
-      {status === "error" && errorMessage && <p className="form-error mt-4" role="alert">{errorMessage}</p>}
       <div className="mt-7 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <p className="text-xs leading-5 text-charcoal/45">We only use your details to respond to this enquiry.</p>
-        <button className="button button--dark" type="submit" disabled={status === "submitting"}>
-          {status === "submitting" ? "Sending…" : isVisit ? "Request site visit" : "Send enquiry"} <ArrowUpRight size={16} />
+        <button className="button button--dark" type="submit">
+          {isVisit ? "Prepare visit request" : "Prepare enquiry"} <ArrowUpRight size={16} />
         </button>
       </div>
     </form>

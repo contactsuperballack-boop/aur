@@ -5,8 +5,7 @@
  *   - required files missing (index/404/sitemap/robots), pages not prerendered, unresolved %VITE_% placeholders
  *   - any local src/href/poster in any page pointing at a file or page that doesn't exist
  *   - sitemap entries that don't map to a built page, 404 page not noindex
- *   - vercel.json out of step with the build (output directory) or a CSP that would block the API origin
- * Warnings (don't fail): API origin not configured for a production build.
+ *   - vercel.json out of step with the build (output directory)
  */
 import { readFile, readdir } from "node:fs/promises";
 import path from "node:path";
@@ -15,7 +14,6 @@ import { fileURLToPath } from "node:url";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const dist = process.env.DEPLOY_DIST || path.join(root, "dist/public");
 const errors = [];
-const warnings = [];
 const brokenRefs = new Map(); // ref -> pages that use it (reported once per ref, not once per page)
 
 async function walk(dir, base = dir, out = new Set()) {
@@ -82,20 +80,10 @@ try {
   if (path.normalize(vercel.outputDirectory || "") !== path.normalize("dist/public") && !process.env.DEPLOY_DIST) {
     errors.push(`vercel.json outputDirectory is "${vercel.outputDirectory}" but the build writes dist/public`);
   }
-  const csp = (vercel.headers ?? []).flatMap((h) => h.headers ?? []).find((h) => h.key === "Content-Security-Policy")?.value ?? "";
-  const connect = (csp.split(";").map((d) => d.trim()).find((d) => d.startsWith("connect-src")) ?? "").split(/\s+/).slice(1);
-  const apiUrl = process.env.VITE_API_URL;
-  if (apiUrl) {
-    const origin = new URL(apiUrl).origin;
-    if (!connect.includes(origin)) errors.push(`vercel.json CSP connect-src does not allow ${origin} (VITE_API_URL); forms would be blocked. Add it to connect-src.`);
-  } else if (process.env.VERCEL_ENV === "production") {
-    warnings.push("VITE_API_URL is not set: the contact form and newsletter will post to this site's own /api and fail. The booking assistant is unaffected.");
-  }
 } catch (err) {
   errors.push(`vercel.json is missing or invalid: ${err.message}`);
 }
 
-for (const w of warnings) console.warn(`[check-deploy] warning: ${w}`);
 if (errors.length) {
   console.error(`[check-deploy] ${errors.length} problem(s):\n  - ${errors.join("\n  - ")}`);
   process.exit(1);

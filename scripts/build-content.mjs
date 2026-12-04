@@ -22,7 +22,7 @@ import { fileURLToPath } from "node:url";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const outDir = path.join(root, "client/src/content");
 const publicImages = path.join(root, "client/public/images");
-const CMS_URL = (process.env.CMS_URL || process.env.VITE_CMS_URL || "").replace(/\/$/, "");
+const CMS_URL = (process.env.CMS_URL || "").replace(/\/$/, "");
 const TOKEN = process.env.STRAPI_API_TOKEN || "";
 
 const exists = (p) => access(p).then(() => true, () => false);

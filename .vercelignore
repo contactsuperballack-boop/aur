@@ -8,3 +8,13 @@ brochure-source
 project-reference
 *.zip
 .github
+
+# Static front end only: keep the backend out of the Vercel deployment (it stays in the repo).
+/server
+/migrations
+/Dockerfile
+/.dockerignore
+/cms/*
+!/cms/scripts
+/cms/scripts/*
+!/cms/scripts/seed-data.json
