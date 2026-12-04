@@ -154,10 +154,6 @@ a { color: inherit; text-decoration: none; }
 .image-frame { position: relative; overflow: hidden; background: var(--stone); }
 .image-frame img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 700ms var(--ease-out); }
 .image-frame:hover img { transform: scale(1.045); }
-.about-image-wrap { position: relative; max-width: 470px; margin-left: clamp(1.4rem, 5vw, 4rem); }
-.about-image { aspect-ratio: 4 / 5; }
-.about-stamp { position: absolute; right: -1.2rem; bottom: -1.3rem; display: grid; place-items: center; width: 120px; height: 120px; border-radius: 50%; background: var(--bronze); color: var(--charcoal); font-family: var(--font-serif); font-size: 1.25rem; line-height: 0.93; text-align: center; transform: rotate(-10deg); }
-.about-stamp span { font-family: "Manrope", sans-serif; font-size: 0.62rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; }
 .philosophy-step { position: relative; border-top: 1px solid var(--line); padding: 1.3rem 1rem 0 0; }
 .philosophy-step h3 { margin-top: 1.4rem; font-family: var(--font-serif); font-size: 1.8rem; font-weight: 400; }
 .philosophy-step p { margin-top: 0.45rem; color: color-mix(in srgb, var(--charcoal) 54%, transparent); font-size: 0.79rem; }
@@ -226,29 +222,6 @@ a { color: inherit; text-decoration: none; }
 .why-item svg { color: var(--canopy); }
 .why-item h3 { margin-top: 2.8rem; font-family: var(--font-serif); font-size: 1.5rem; font-weight: 400; }
 .why-item p { margin-top: 0.45rem; color: color-mix(in srgb, var(--charcoal) 56%, transparent); font-size: 0.76rem; line-height: 1.55; }
-.insight-scroll-section { position: relative; overflow: hidden; }
-.insight-grid { display: flex; gap: 0; border-top: 1px solid var(--line); width: max-content; padding-left: max(1.3rem, calc((100vw - 1280px) / 2 + 1.3rem)); padding-right: 1.3rem; }
-.insight-card { flex: 0 0 min(440px, 82vw); display: flex; min-height: 345px; flex-direction: column; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 1.35rem; transition: background-color 180ms var(--ease-out), transform 180ms var(--ease-out); }
-.insight-card:first-child { background: var(--stone); }
-.insight-card:hover { background: var(--stone); transform: translateY(-5px); }
-.insight-card--cta { flex-direction: column; align-items: flex-start; justify-content: center; gap: 1rem; background: var(--charcoal); color: var(--limestone); border-right: 0; }
-.insight-card--cta:hover { background: color-mix(in srgb, var(--charcoal) 88%, var(--limestone)); transform: translateY(-5px); }
-.insight-card-top { display: flex; justify-content: space-between; color: var(--canopy); }
-.insight-card h3 { max-width: 300px; margin-top: 4.5rem; font-family: var(--font-serif); font-size: 1.95rem; font-weight: 400; line-height: 1.02; }
-.insight-card p { margin-top: 1rem; color: color-mix(in srgb, var(--charcoal) 58%, transparent); font-size: 0.82rem; line-height: 1.6; }
-/* Desktop: GSAP pins .insight-scroll-section and translates .insight-grid horizontally on
-   scroll (see RecentInsights in Home.tsx) — overflow stays hidden so only the intentional,
-   scroll-driven motion is visible, never a stray native scrollbar mid-animation. */
-@media (min-width: 901px) { .insight-scroll-section { overflow: hidden; } }
-/* Mobile/reduced-motion: the JS pin+scrub is skipped entirely (see motionConditions.isMobile
-   in RecentInsights), so this becomes a plain native horizontal swipe carousel instead —
-   deliberately not vertical stacking, since scroll-snap on a real touchscreen is both simpler
-   to get right than scroll-jacking on mobile Safari and still reads as an intentional pattern. */
-@media (max-width: 900px) {
-  .insight-scroll-section { overflow-x: auto; -webkit-overflow-scrolling: touch; scroll-snap-type: x mandatory; }
-  .insight-card { scroll-snap-align: start; }
-}
-.insight-meta { display: flex; justify-content: space-between; gap: 1rem; margin-top: auto; padding-top: 1.3rem; color: color-mix(in srgb, var(--charcoal) 43%, transparent); font-size: 0.63rem; font-weight: 800; letter-spacing: 0.09em; text-transform: uppercase; }
 .final-cta { min-height: 520px; display: flex; align-items: center; }
 .final-cta-image { filter: saturate(0.85); }
 .final-cta-overlay { background: linear-gradient(90deg, rgba(16,24,21,0.88), rgba(16,24,21,0.42) 72%, rgba(16,24,21,0.25)); }
@@ -356,7 +329,6 @@ a { color: inherit; text-decoration: none; }
   .section-pad { padding-top: 5rem; padding-bottom: 5rem; }
   .section-pad--tight { padding-top: 4rem; padding-bottom: 4rem; }
   .vertical-label { writing-mode: initial; transform: none; margin-bottom: -0.5rem; }
-  .about-image-wrap { margin-left: 1.4rem; }
   .service-row { grid-template-columns: 43px minmax(0, 1fr) 20px; }
   .service-cue { display: none; }
   .project-grid { grid-template-columns: 1fr; }
@@ -368,11 +340,7 @@ a { color: inherit; text-decoration: none; }
   .why-grid { grid-template-columns: repeat(2, 1fr); }
   .why-item, .why-item:nth-child(2), .why-item:nth-child(4) { min-height: 155px; }
   .why-item h3 { margin-top: 2rem; }
-  /* .insight-grid/.insight-card mobile treatment now lives with the horizontal-scroll rules
-     above (native swipe + snap, not vertical stacking) — see the @media (max-width: 900px)
-     block right after .insight-card--cta. */
-  .insight-card h3 { margin-top: 3rem; }
-  .service-detail-row { grid-template-columns: 44px minmax(0, 1fr) 22px; gap: 0.7rem; }
+    .service-detail-row { grid-template-columns: 44px minmax(0, 1fr) 22px; gap: 0.7rem; }
   .property-grid { grid-template-columns: 1fr; }
   .property-card:nth-child(3n + 2) { margin-top: 0; }
   .filter-row { align-items: flex-start; flex-direction: column; }
@@ -570,7 +538,7 @@ p { text-wrap: pretty; }
 .nav-link { font-size: 0.78rem; letter-spacing: 0.1em; }
 .button { min-height: 52px; padding-left: 1.6rem; padding-right: 1.6rem; font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; transition: background-color 280ms var(--ease-out), color 280ms var(--ease-out), border-color 280ms var(--ease-out), transform 160ms var(--ease-out); }
 .button--small { min-height: 44px; font-size: 0.68rem; }
-.contact-line span, .feature-tile span, .team-note, .why-index, .service-index, .insight-meta { font-size: 0.7rem; }
+.contact-line span, .feature-tile span, .team-note, .why-index, .service-index { font-size: 0.7rem; }
 
 /* Bronze as a quiet signature: hairlines and rules, never body text. */
 .section-rule { background: var(--bronze); opacity: 1; width: 34px; }
@@ -620,8 +588,6 @@ p { text-wrap: pretty; }
 .service-cue { color: color-mix(in srgb, var(--charcoal) 66%, transparent); }
 .investment-steps span { color: color-mix(in srgb, var(--limestone) 66%, transparent); }
 .why-item p { color: color-mix(in srgb, var(--charcoal) 66%, transparent); }
-.insight-card p { color: color-mix(in srgb, var(--charcoal) 66%, transparent); }
-.insight-meta { color: color-mix(in srgb, var(--charcoal) 66%, transparent); }
 .service-detail-row p { color: color-mix(in srgb, var(--charcoal) 66%, transparent); }
 .unit-price-table th { color: color-mix(in srgb, var(--limestone) 66%, transparent); }
 .feature-tile span { color: color-mix(in srgb, var(--charcoal) 66%, transparent); }
@@ -668,13 +634,6 @@ p { text-wrap: pretty; }
 [data-parallax-in] { transition: none !important; }
 
 /* --- Section 01 About: modern building + estate composite --- */
-.about-image-wrap { max-width: 500px; margin-left: clamp(1.4rem, 5vw, 4rem); padding-bottom: 3rem; }
-.about-image { aspect-ratio: 4 / 5; box-shadow: 0 50px 90px -60px color-mix(in srgb, var(--charcoal) 80%, transparent); }
-.about-image img { object-position: 78% 50%; }
-.about-inset { position: absolute; left: -16%; bottom: 0; z-index: 2; width: 56%; }
-.about-inset-frame { aspect-ratio: 4 / 3; border: 6px solid var(--limestone); box-shadow: 0 28px 60px -34px color-mix(in srgb, var(--charcoal) 75%, transparent); }
-.about-stamp { top: -1.2rem; right: -1.2rem; bottom: auto; }
-@media (max-width: 767px) { .about-inset { left: -1.2rem; width: 58%; } }
 
 /* --- Why choose us: four equal, aligned tiles --- */
 .why-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; }
@@ -714,9 +673,7 @@ p { text-wrap: pretty; }
 .marquee-track { display: flex; width: max-content; }
 .marquee-set { display: flex; flex: none; }
 .marquee-set span { display: inline-flex; align-items: center; gap: clamp(1.25rem, 3vw, 2.75rem); padding-right: clamp(1.25rem, 3vw, 2.75rem); font-family: var(--font-serif); font-size: clamp(2.4rem, 6.5vw, 5.5rem); line-height: 1.15; white-space: nowrap; }
-.marquee-row[data-marquee="1"] .marquee-set span { color: transparent; -webkit-text-stroke: 1px color-mix(in srgb, currentColor 55%, transparent); }
-.area-marquee--light .marquee-row[data-marquee="1"] .marquee-set span { -webkit-text-stroke-color: var(--canopy); }
-.area-marquee--dark .marquee-row[data-marquee="1"] .marquee-set span { -webkit-text-stroke-color: color-mix(in srgb, var(--limestone) 55%, transparent); }
+.marquee-row[data-marquee="1"] .marquee-set span { font-style: italic; color: color-mix(in srgb, currentColor 42%, transparent); }
 .marquee-set i { display: block; flex: none; width: 0.55rem; height: 0.55rem; border-radius: 50%; background: var(--bronze); }
 
 /* --- Horizontal section: pinned sideways scroll on desktop, native swipe elsewhere --- */
@@ -776,13 +733,6 @@ button.whatsapp-fab { font: inherit; text-align: left; cursor: pointer; }
    ========================================================================== */
 
 /* --- Home 01 / About: aligned image mosaic (one tall frame, two stacked) --- */
-.about-mosaic { position: relative; display: grid; grid-template-columns: 1.15fr 0.85fr; grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 0.75rem; max-width: 560px; margin-left: clamp(1.4rem, 5vw, 4rem); aspect-ratio: 5 / 5.8; }
-.about-mosaic .image-frame { min-height: 0; height: 100%; }
-.about-mosaic .image-frame img { width: 100%; height: 100%; object-fit: cover; }
-.about-mosaic-main { grid-row: 1 / span 2; }
-.about-mosaic-main img { object-position: 50% 30%; }
-.about-mosaic .about-stamp { top: auto; right: auto; left: -1.4rem; bottom: 2rem; z-index: 2; }
-@media (max-width: 767px) { .about-mosaic { margin-left: 1.2rem; } .about-mosaic .about-stamp { left: -1.2rem; } }
 
 /* --- Footer "Visit": address and office hours side by side --- */
 .footer-visit-body { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: 1rem 2rem; margin-top: 1.25rem; }
@@ -948,3 +898,23 @@ footer .brand-lockup { color: var(--limestone); }
   .brand-copy { display: none; }
 }
 @media (hover: none) { .project-card:hover::before { inset: 0; } }
+
+/* --- Home: single About photograph --- */
+.about-feature { margin: 0; }
+.about-feature-image { aspect-ratio: 4 / 3; box-shadow: 0 50px 90px -60px color-mix(in srgb, var(--charcoal) 80%, transparent); }
+.about-feature-image img { object-position: 70% 50%; }
+
+/* --- Home: insights as an editorial grid --- */
+.journal-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.75rem, 3vw, 2.75rem); margin-top: 3.5rem; }
+.journal-card { display: flex; min-width: 0; flex-direction: column; }
+.journal-image { aspect-ratio: 4 / 3; }
+.journal-card:hover .journal-image img { transform: scale(1.035); }
+.journal-meta { display: flex; justify-content: space-between; gap: 1rem; margin-top: 1.25rem; padding-bottom: 0.85rem; border-bottom: 1px solid var(--line); color: color-mix(in srgb, var(--charcoal) 66%, transparent); font-size: 0.7rem; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; }
+.journal-card h3 { margin-top: 1.1rem; font-family: var(--font-serif); font-size: clamp(1.6rem, 2.2vw, 2rem); font-weight: 400; line-height: 1.12; }
+.journal-card h3 svg { display: inline; margin-left: 0.4rem; vertical-align: baseline; color: var(--canopy); }
+.journal-card p { margin-top: 0.8rem; color: color-mix(in srgb, var(--charcoal) 66%, transparent); font-size: 0.9rem; line-height: 1.65; }
+@media (max-width: 900px) { .journal-grid { grid-template-columns: 1fr; max-width: 560px; } }
+/* The source render has a dark strip along its top edge: crop it out. */
+.about-feature-image img, .about-feature-image:hover img { transform: scale(1.03); transform-origin: 50% 100%; }
+/* Keep faces in frame when a portrait photo is used as a cover. */
+.journal-image img { object-position: 50% 0; }

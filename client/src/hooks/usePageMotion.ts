@@ -27,7 +27,7 @@ const AUTO_REVEAL = [
   ".faq-item",
   ".contact-line",
   ".insight-feature",
-  ".about-mosaic",
+  ".journal-card",
   ".unit-price-table",
   ".property-search-panel",
 ].join(",");
@@ -83,7 +83,7 @@ export function usePageMotion(scope: RefObject<HTMLElement | null>, progress: Re
         // 4. Reveals (explicit + the common blocks). Skip anything inside a pinned horizontal track
         //    and anything another hook already reveals.
         const revealTargets = [...new Set([...all("[data-reveal]"), ...all(AUTO_REVEAL)])].filter(
-          (el) => !el.closest("[data-hscroll], .insight-scroll-section")
+          (el) => !el.closest("[data-hscroll]")
         );
         if (revealTargets.length) {
           const from = (el: HTMLElement) => {
