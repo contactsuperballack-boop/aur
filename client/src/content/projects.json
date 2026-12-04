@@ -1,0 +1,158 @@
+[
+  {
+    "id": 1,
+    "documentId": "project-urban-rise-estate",
+    "name": "Urban Rise Estate",
+    "slug": "urban-rise-estate",
+    "number": "01",
+    "type": "Mixed-Use",
+    "status": "Construction",
+    "location": "Kuje, Abuja",
+    "eyebrow": "A wider view of growth",
+    "description": "An emerging urban vision that connects land, infrastructure, and community into a stronger future for the city.",
+    "sortOrder": 1,
+    "seoDescription": "Urban Rise Estate is a masterplanned community in Abuja's growth corridor, connecting land, infrastructure, and community.",
+    "documentationStatus": "FCDA Approved · Right of Occupancy (RofO)",
+    "units": [
+      {
+        "type": "Terrace duplex",
+        "size": "250sqm",
+        "price": "₦3.5m"
+      },
+      {
+        "type": "Semi detached",
+        "size": "300sqm",
+        "price": "₦4.5m"
+      },
+      {
+        "type": "Semi detached bungalow",
+        "size": "300sqm",
+        "price": "₦4.5m"
+      },
+      {
+        "type": "Fully detached duplex",
+        "size": "600sqm",
+        "price": "₦9m"
+      }
+    ],
+    "heroImage": {
+      "id": 100,
+      "url": "/images/ajiya-urban-rise.jpg",
+      "alternativeText": null
+    },
+    "gallery": [
+      {
+        "id": 500,
+        "url": "/images/projects/urban-rise-estate-street.webp",
+        "alternativeText": null
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "documentId": "project-signature-estate",
+    "name": "AJIYA Signature Estate",
+    "slug": "signature-estate",
+    "number": "02",
+    "type": "Residential",
+    "status": "Construction",
+    "location": "Kubwa, Abuja",
+    "eyebrow": "Where vision meets value",
+    "description": "A residential development story shaped around belonging, access, and the quiet confidence of a place built to last.",
+    "sortOrder": 2,
+    "seoDescription": "AJIYA Signature Estate is a residential development in Kubwa, Abuja, built for lasting value and belonging.",
+    "documentationStatus": "FCDA Approved · Right of Occupancy (RofO)",
+    "units": [
+      {
+        "type": "Semi detached",
+        "size": "250sqm",
+        "price": "₦20m"
+      }
+    ],
+    "heroImage": {
+      "id": 101,
+      "url": "/images/ajiya-signature-estate.jpg",
+      "alternativeText": null
+    },
+    "gallery": []
+  },
+  {
+    "id": 3,
+    "documentId": "project-khadija-residence",
+    "name": "Khadija Residence",
+    "slug": "khadija-residence",
+    "number": "03",
+    "type": "Land",
+    "status": "Pre-launch",
+    "location": "Lugbe, Abuja",
+    "eyebrow": "A place to begin",
+    "description": "Estate land at pre-launch pricing in Lugbe, Abuja. Confirm availability and terms with the AJIYA team.",
+    "sortOrder": 3,
+    "documentationStatus": "To be confirmed with the AJIYA team",
+    "units": [
+      {
+        "type": "Plot",
+        "size": "250sqm",
+        "price": "₦10m"
+      },
+      {
+        "type": "Plot",
+        "size": "550sqm",
+        "price": "₦19m"
+      }
+    ],
+    "seoDescription": "Khadija Residence, Lugbe: estate land at pre-launch pricing from AJIYA Urban Rise. Confirm availability and documentation with the team.",
+    "heroImage": {
+      "id": 102,
+      "url": "/images/projects/khadija-residence.webp",
+      "alternativeText": null
+    },
+    "gallery": []
+  },
+  {
+    "id": 4,
+    "documentId": "project-golden-valley-estate",
+    "name": "Golden Valley Estate",
+    "slug": "golden-valley-estate",
+    "number": "04",
+    "type": "Mixed-Use",
+    "status": "To confirm",
+    "location": "Kurudu, Abuja",
+    "eyebrow": "Room to grow",
+    "description": "Estate land and block-of-flat opportunities in Kurudu, Abuja. Confirm availability and terms with the AJIYA team.",
+    "sortOrder": 4,
+    "documentationStatus": "To be confirmed with the AJIYA team",
+    "units": [
+      {
+        "type": "Plot",
+        "size": "400sqm",
+        "price": "₦15m"
+      },
+      {
+        "type": "Plot",
+        "size": "300sqm",
+        "price": "₦12m"
+      },
+      {
+        "type": "Plot",
+        "size": "180sqm",
+        "price": "₦7.8m"
+      },
+      {
+        "type": "Block of flats, 2 bedroom",
+        "price": "₦55m"
+      },
+      {
+        "type": "Block of flats, 3 bedroom",
+        "price": "₦66m"
+      }
+    ],
+    "seoDescription": "Golden Valley Estate, Kurudu: estate plots and block-of-flat opportunities from AJIYA Urban Rise. Confirm availability and documentation with the team.",
+    "heroImage": {
+      "id": 103,
+      "url": "/images/projects/golden-valley-estate.webp",
+      "alternativeText": null
+    },
+    "gallery": []
+  }
+]
