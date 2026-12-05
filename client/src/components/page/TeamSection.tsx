@@ -13,7 +13,7 @@ export function TeamSection() {
           <article className="team-card" key={member.documentId}>
             <div className="team-photo">
               {member.photo?.url
-                ? <img src={resolveMediaUrl(member.photo.url)} alt={member.photo.alternativeText || `${member.name}, ${member.role}`} width={480} height={480} loading="lazy" decoding="async" />
+                ? <img src={resolveMediaUrl(member.photo.url)} alt={member.photo.alternativeText || `${member.name}, ${member.role}`} width={533} height={533} loading="lazy" decoding="async" />
                 : <span className="team-initials" aria-hidden="true">{initials(member.name)}</span>}
             </div>
             <div className="team-body">
