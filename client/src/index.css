@@ -244,7 +244,7 @@ a { color: inherit; text-decoration: none; }
 .unit-price-table td:last-child { font-family: var(--font-serif); font-size: 1.15rem; color: var(--bronze); }
 .feature-tile span { margin-top: auto; color: color-mix(in srgb, var(--charcoal) 46%, transparent); font-size: 0.62rem; font-weight: 800; letter-spacing: 0.09em; text-transform: uppercase; }
 .feature-tile strong { font-family: var(--font-serif); font-size: 1.2rem; font-weight: 400; line-height: 1.05; }
-.property-grid { display: grid; grid-template-columns: repeat(3, 1fr); align-items: start; gap: 1rem; }
+.property-grid { display: grid; grid-template-columns: repeat(3, 1fr); align-items: stretch; gap: 1rem; }
 .property-card { display: flex; flex-direction: column; background: var(--stone); }
 /* CTA pinned to the bottom of each card regardless of description length, so "Request
    information" lines up horizontally across a row instead of drifting with content length
@@ -253,7 +253,6 @@ a { color: inherit; text-decoration: none; }
 .property-card .arrow-link { margin-top: auto; padding-top: 1.25rem; }
 .property-card:hover .arrow-link { gap: 0.9rem; border-color: var(--canopy); color: var(--canopy); }
 .property-card-image { aspect-ratio: 4 / 3; }
-.property-card:nth-child(3n + 2) { margin-top: 2.4rem; }
 .property-card h2 { line-height: 1; }
 .filter-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; border-bottom: 1px solid var(--line); padding-bottom: 1rem; }
 .filter-button { border: 1px solid var(--line); background: transparent; padding: 0.65rem 0.85rem; color: color-mix(in srgb, var(--charcoal) 60%, transparent); font-size: 0.63rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; transition: background-color 170ms var(--ease-out), color 170ms var(--ease-out), border-color 170ms var(--ease-out); }
@@ -342,7 +341,6 @@ a { color: inherit; text-decoration: none; }
   .why-item h3 { margin-top: 2rem; }
     .service-detail-row { grid-template-columns: 44px minmax(0, 1fr) 22px; gap: 0.7rem; }
   .property-grid { grid-template-columns: 1fr; }
-  .property-card:nth-child(3n + 2) { margin-top: 0; }
   .filter-row { align-items: flex-start; flex-direction: column; }
   .investment-journey { grid-template-columns: 1fr 1fr; }
   .journey-step { min-height: 210px; }
@@ -375,25 +373,14 @@ a { color: inherit; text-decoration: none; }
 .brochure-cta--compact:hover { border-color: var(--canopy); background: color-mix(in srgb, var(--canopy) 7%, transparent); }
 .brochure-cta--compact .brochure-cta-mark { border-color: var(--line); color: var(--canopy); }
 .brochure-cta--compact small { color: color-mix(in srgb, var(--charcoal) 52%, transparent); }
-.team-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); }
-.team-card { min-height: 330px; display: flex; flex-direction: column; gap: 1rem; background: var(--stone); padding: 1.25rem; transition: background-color 180ms var(--ease-out), transform 180ms var(--ease-out); }
-.team-card:hover { background: var(--limestone); transform: translateY(-4px); }
-.team-card--featured { background: var(--canopy); color: var(--limestone); }
 /* The role/note text below uses text-charcoal/NN Tailwind utilities by default (correct on
    the default card's light background), which would render at ~1.2:1 contrast if left
    unchanged on this card's dark canopy background — overridden here to a limestone tint at
    the same visual weight, verified at 5.42:1 against canopy. */
-.team-card--featured .eyebrow, .team-card--featured p { color: color-mix(in srgb, var(--limestone) 65%, transparent); }
 /* .team-index's shared currentColor/42% rule computes to ~3.1:1 on this card's canopy
    background (currentColor there is limestone) — below the 4.5:1 AA threshold for text this
    small. Bumped for this variant only; the default card's charcoal-on-stone combination
    already clears AA comfortably and is left as-is. */
-.team-card--featured .team-index { color: color-mix(in srgb, var(--limestone) 65%, transparent); }
-.team-card--featured:hover { background: var(--charcoal); }
-.team-index { color: color-mix(in srgb, currentColor 42%, transparent); font-size: 0.64rem; font-weight: 800; letter-spacing: 0.14em; }
-.team-avatar { display: grid; place-items: center; width: 62px; height: 62px; border: 1px solid color-mix(in srgb, currentColor 24%, transparent); border-radius: 50%; font-family: var(--font-serif); font-size: 1.25rem; overflow: hidden; }
-.team-avatar img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
-.team-card h3 { margin-top: 0.75rem; font-family: var(--font-serif); font-size: 1.7rem; font-weight: 400; line-height: 1; }
 .team-note { display: inline-block; margin-top: 0.7rem; color: color-mix(in srgb, currentColor 42%, transparent); font-size: 0.63rem; letter-spacing: 0.07em; text-transform: uppercase; }
 .property-search-panel { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 2rem; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 1.25rem 0; }
 .property-search-panel h2 { margin-top: 0.65rem; font-family: var(--font-serif); font-size: clamp(1.8rem, 3.1vw, 3rem); font-weight: 400; line-height: 0.98; }
@@ -422,11 +409,9 @@ a { color: inherit; text-decoration: none; }
 .newsletter-success strong { font-family: var(--font-serif); font-size: 1.5rem; font-weight: 400; }
 .newsletter-success span { color: color-mix(in srgb, var(--limestone) 55%, transparent); font-size: 0.78rem; }
 @media (max-width: 900px) {
-  .team-grid { grid-template-columns: repeat(2, 1fr); }
   .newsletter-strip, .property-search-panel { grid-template-columns: 1fr; }
 }
 @media (max-width: 640px) {
-  .team-grid { grid-template-columns: 1fr; }
   .newsletter-form { flex-direction: column; }
   .newsletter-form .button { justify-content: center; }
   .property-search-panel .filter-row { align-items: flex-start; flex-direction: column; }
@@ -558,7 +543,6 @@ p { text-wrap: pretty; }
 .property-card, .feature-tile { border: 1px solid var(--line); }
 .property-card, .team-card, .feature-tile { transition: transform 500ms var(--ease-out), box-shadow 500ms var(--ease-out), background-color 300ms var(--ease-out); }
 .property-card:hover, .team-card:hover { transform: translateY(-2px); box-shadow: 0 18px 40px -26px color-mix(in srgb, var(--charcoal) 55%, transparent); }
-.team-card:hover { transform: translateY(-2px); }
 
 /* Calmer motion: slower reveals, gentler image zoom. */
 .project-reveal { transform: translateY(18px); transition: opacity 900ms var(--ease-out), transform 900ms var(--ease-out); }
@@ -602,9 +586,6 @@ p { text-wrap: pretty; }
 .form-success > p:not(.eyebrow) { color: color-mix(in srgb, var(--charcoal) 66%, transparent); }
 .brochure-cta small { color: color-mix(in srgb, var(--limestone) 66%, transparent); }
 .brochure-cta--compact small { color: color-mix(in srgb, var(--charcoal) 66%, transparent); }
-.team-card--featured .eyebrow, .team-card--featured p { color: color-mix(in srgb, var(--limestone) 66%, transparent); }
-.team-card--featured .team-index { color: color-mix(in srgb, var(--limestone) 66%, transparent); }
-.team-index { color: color-mix(in srgb, currentColor 66%, transparent); }
 .team-note { color: color-mix(in srgb, currentColor 66%, transparent); }
 .property-feature-list span { color: color-mix(in srgb, var(--charcoal) 66%, transparent); }
 .property-empty p { color: color-mix(in srgb, var(--charcoal) 66%, transparent); }
@@ -643,26 +624,6 @@ p { text-wrap: pretty; }
 @media (max-width: 520px) { .why-grid { grid-template-columns: 1fr; } .why-item, .why-item:nth-child(2), .why-item:nth-child(4) { min-height: 0; } .why-item h3 { padding-top: 1.75rem; } }
 
 /* --- Team: portrait cards --- */
-.team-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(2.25rem, 4vw, 3.5rem) clamp(1rem, 2vw, 1.75rem); background: none; }
-.team-card { min-height: 0; padding: 0; gap: 1.25rem; background: transparent; color: var(--charcoal); border: 0; box-shadow: none; }
-.team-card:hover { background: transparent; transform: none; box-shadow: none; }
-.team-photo { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: var(--stone); }
-.team-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 18%; filter: saturate(0.92) contrast(1.02); transition: filter 700ms var(--ease-out); }
-.team-card:hover .team-photo img { filter: saturate(1.06) contrast(1.02); }
-.team-photo::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--bronze); transform: scaleX(0); transform-origin: left center; transition: transform 700ms var(--ease-out); }
-.team-card:hover .team-photo::after, .team-card--lead .team-photo::after { transform: scaleX(1); }
-.team-initials { display: grid; place-items: center; width: 100%; height: 100%; color: var(--canopy); font-family: var(--font-serif); font-size: 4rem; }
-.team-index { position: absolute; top: 0.9rem; left: 0.9rem; z-index: 1; padding: 0.3rem 0.55rem; background: color-mix(in srgb, var(--charcoal) 70%, transparent); color: var(--limestone); font-size: 0.7rem; font-weight: 800; letter-spacing: 0.14em; }
-.team-body .eyebrow { color: var(--canopy); }
-.team-card h3 { margin-top: 0.7rem; font-size: clamp(1.7rem, 2.2vw, 2.1rem); }
-.team-role { margin-top: 0.45rem; color: var(--charcoal); font-size: 0.82rem; font-weight: 700; letter-spacing: 0.06em; }
-.team-copy { max-width: 36ch; margin-top: 0.75rem; color: color-mix(in srgb, var(--charcoal) 72%, transparent); font-size: 0.9rem; line-height: 1.6; }
-@media (max-width: 900px) { .team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 640px) {
-  .team-grid { display: flex; gap: 1rem; margin-inline: -1.3rem; padding: 0 1.3rem 1rem; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
-  .team-grid::-webkit-scrollbar { display: none; }
-  .team-card { flex: 0 0 74vw; scroll-snap-align: start; }
-}
 
 /* --- Area marquee: a scroll-linked horizontal band --- */
 .area-marquee { overflow: hidden; padding: clamp(2.25rem, 5vw, 4.25rem) 0; border-block: 1px solid var(--line); }
@@ -807,10 +768,6 @@ button.whatsapp-fab { font: inherit; text-align: left; cursor: pointer; }
    The photos used to be scaled up ~14% by the parallax effect and shifted, which cut off the top
    of heads. They now sit unscaled inside a ~6% stone mat with a hairline border (about 12% smaller
    than the old full-bleed crop), so every portrait is visible in full. */
-.team-photo { aspect-ratio: auto; padding: 6%; background: var(--stone); border: 1px solid var(--line); }
-.team-photo img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: center top; transform: none; }
-.team-initials { aspect-ratio: 4 / 5; height: auto; background: color-mix(in srgb, var(--canopy) 8%, var(--stone)); }
-.team-index { top: 0.75rem; left: 0.75rem; }
 
 
 /* ==========================================================================
@@ -918,3 +875,32 @@ footer .brand-lockup { color: var(--limestone); }
 .about-feature-image img, .about-feature-image:hover img { transform: scale(1.03); transform-origin: 50% 100%; }
 /* Keep faces in frame when a portrait photo is used as a cover. */
 .journal-image img { object-position: 50% 0; }
+
+/* --- About: team. Square frames match the square source photos, so nothing is cropped or stretched
+   beyond its 480px size. --- */
+.team-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 330px)); justify-content: center; gap: 3.5rem clamp(1.25rem, 3vw, 2.5rem); }
+.team-card { display: flex; min-width: 0; flex-direction: column; }
+.team-photo { position: relative; aspect-ratio: 1; overflow: hidden; background: var(--limestone); }
+.team-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.team-initials { display: grid; place-items: center; width: 100%; height: 100%; color: var(--canopy); font-family: var(--font-serif); font-size: 4rem; }
+.team-body { margin-top: 1.25rem; padding-top: 1.1rem; border-top: 1px solid color-mix(in srgb, var(--bronze) 60%, transparent); }
+.team-card h3 { margin: 0; font-family: var(--font-serif); font-size: 1.6rem; font-weight: 400; line-height: 1.15; }
+.team-role { margin-top: 0.55rem; color: var(--canopy); font-size: 0.7rem; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; }
+.team-copy { margin-top: 0.8rem; color: color-mix(in srgb, var(--charcoal) 72%, transparent); font-size: 0.9rem; line-height: 1.65; }
+@media (max-width: 900px) { .team-grid { grid-template-columns: repeat(2, minmax(0, 330px)); } }
+@media (max-width: 560px) { .team-grid { grid-template-columns: minmax(0, 360px); } }
+
+/* --- About: story lead --- */
+.story-lead { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(2.5rem, 6vw, 5rem); align-items: center; }
+.story-image { aspect-ratio: 16 / 10; }
+@media (max-width: 900px) { .story-lead { grid-template-columns: minmax(0, 1fr); } }
+
+/* --- Projects: an even two-column portfolio --- */
+.portfolio-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
+.portfolio-grid > *, .portfolio-grid .project-card { height: 100%; }
+.portfolio-grid .project-card { min-height: 560px; }
+@media (max-width: 900px) { .portfolio-grid { grid-template-columns: minmax(0, 1fr); } .portfolio-grid .project-card { min-height: 500px; } }
+
+/* --- Properties: price leads each card --- */
+.property-price { margin-top: 1.5rem; color: var(--gold-deep); font-size: 0.85rem; font-weight: 800; letter-spacing: 0.06em; }
+.team-card:hover { transform: none; box-shadow: none; }
